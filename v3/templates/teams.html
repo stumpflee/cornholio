@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-2">Teams</h2>
+
+<p class="mb-4">
+    Teams are automatically created according to the tournament mode set in 
+    <a href="/setup" class="text-blue-400 underline">Setup</a> (1v1 or 2v2). 
+</p>
+
+<h3 class="font-semibold mt-2">Players</h3>
+<ul>
+    {% for player in players %}
+        <li>{{ player }}</li>
+    {% endfor %}
+</ul>
+
+<h3 class="font-semibold mt-2">Teams</h3>
+<ul>
+    {% for team in teams %}
+        <li>{{ team|join(', ') }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

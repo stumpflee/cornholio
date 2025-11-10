@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Cornhole Tournament</title>
+    <script src="https://unpkg.com/htmx.org@1.9.2"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+<div class="p-4">
+    <h1 class="text-3xl font-bold mb-4">Cornhole Tournament</h1>
+    
+    <div class="tabs mb-4">
+        <a href="/setup" class="mr-2 px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Setup</a>
+        <a href="/players" class="mr-2 px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Players</a>
+        <a href="/teams" class="mr-2 px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Teams</a>
+        <a href="/schedule" class="mr-2 px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Schedule</a>
+        <a href="/live" class="mr-2 px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Live</a>
+        <a href="/results" class="px-3 py-1 bg-gray-800 rounded hover:bg-gray-700">Results</a>
+    </div>
+    <div id="tab-content">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Create New Tournament</h1>
+
+<form action="{{ url_for('new_tournament') }}" method="post" class="space-y-6 bg-gray-800 p-6 rounded shadow-md">
+
+    <!-- Tournament Name -->
+    <div class="flex flex-col space-y-2">
+        <label class="font-semibold text-lg">Tournament Name</label>
+        <input type="text" name="name" required
+               class="px-4 py-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg">
+    </div>
+
+    <!-- Mode -->
+    <div class="flex flex-col space-y-2">
+        <label class="font-semibold text-lg">Mode</label>
+        <select name="mode" required
+                class="px-4 py-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg">
+            <option value="1v1">1v1</option>
+            <option value="2v2">2v2</option>
+        </select>
+    </div>
+
+    <!-- Number of Groups -->
+    <div class="flex flex-col space-y-2">
+        <label class="font-semibold text-lg">Number of Groups</label>
+        <input type="number" name="groups" min="1" required
+               class="px-4 py-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg">
+    </div>
+
+    <!-- Number of Lanes -->
+    <div class="flex flex-col space-y-2">
+        <label class="font-semibold text-lg">Number of Lanes</label>
+        <input type="number" name="lanes" min="1" required
+               class="px-4 py-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg">
+    </div>
+
+    <!-- Player Selection -->
+    <div class="flex flex-col space-y-2">
+        <label class="font-semibold text-lg">Select Players</label>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto p-3 bg-gray-700 rounded">
+            {% for player in players %}
+                <label class="flex items-center space-x-4 p-3 bg-gray-800 rounded cursor-pointer hover:bg-gray-600">
+                    <input type="checkbox" name="players" value="{{ player.id }}" class="form-checkbox h-6 w-6 text-blue-500">
+                    {% if player.image %}
+                        <img src="{{ player.image }}" alt="img" class="w-12 h-12 rounded-full object-cover">
+                    {% endif %}
+                    <span class="text-white text-lg font-semibold">{{ player.name }} {{ player.surname }}</span>
+                </label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit"
+            class="w-full bg-green-600 px-6 py-3 rounded hover:bg-green-500 text-white font-bold text-lg">
+        Create Tournament
+    </button>
+</form>
+{% endblock %}

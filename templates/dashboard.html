@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ tournament.name }}</title>
+</head>
+<body>
+    <h1>{{ tournament.name }} 🏆</h1>
+
+    <h2>Add Player</h2>
+    <form action="{{ url_for('add_player', tid=tournament.id) }}" method="POST">
+        <input type="text" name="name" placeholder="Player Name">
+        <button type="submit">Add Player</button>
+    </form>
+
+    <h2>Actions</h2>
+    <form action="{{ url_for('generate_rr', tid=tournament.id) }}" method="POST">
+        <button type="submit">Generate Round-Robin Matches</button>
+    </form>
+    <form action="{{ url_for('generate_ko', tid=tournament.id) }}" method="POST">
+        <button type="submit">Generate KO Bracket</button>
+    </form>
+    <a href="{{ url_for('live_matches', tid=tournament.id) }}"><button>View Live Matches</button></a>
+</body>
+</html>

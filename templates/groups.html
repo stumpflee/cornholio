@@ -1,0 +1,17 @@
+<div class="pt-20 max-w-md mx-auto">
+  <h2 class="text-2xl font-bold mb-4">Groups ({{ mode }})</h2>
+  {% for g in groups %}
+    <div class="p-4 border rounded mb-2 bg-gray-50">
+      <strong>{{ g.name }}</strong>
+      <ul class="pl-4 mt-2 list-disc">
+        {% for m in g.members %}
+          <li>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+  <form hx-post="/tournament/{{ tid }}/groups" hx-target="#main" hx-swap="innerHTML" class="mt-4">
+    <input type="hidden" name="teams_per_group" value="3"/>
+    <button class="bg-green-600 text-white px-4 py-2 rounded w-full">Randomize Groups</button>
+  </form>
+</div>

@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; background: #f9f9fb; }
+header { text-align: center; margin-bottom: 2rem; }
+nav a { margin: 0 0.5rem; color: #0066cc; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+th { background: #0066cc; color: white; }
+button, input[type=submit] { background: #0066cc; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; }
+button:hover { background: #0055aa; }
+form { margin: 1rem 0; }

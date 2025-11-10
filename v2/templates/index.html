@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cornhole Tournament Manager</title>
+<script src="https://unpkg.com/htmx.org@1.9.4"></script>
+<style>
+body{font-family:sans-serif;padding:20px;}
+input,button{margin:2px;}
+table, th, td{border:1px solid black;border-collapse:collapse;padding:5px;}
+</style>
+</head>
+<body>
+<h1>Cornhole Tournament Manager</h1>
+
+
+<div id="mode-container">{% include 'mode.html' %}</div>
+<h2>Players</h2>
+<div id="players-container">{% include 'players.html' %}</div>
+{% if mode=='2v2' %}
+<h2>Teams</h2>
+<div id="teams-container">{% include 'teams.html' %}</div>
+{% endif %}
+<h2>Groups</h2>
+<div id="groups-container">{% include 'groups.html' %}</div>
+<h2>Schedule</h2>
+<div id="schedule-container">{% include 'schedule.html' %}</div>
+</body>
+</html>

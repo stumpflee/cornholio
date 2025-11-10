@@ -1,0 +1,14 @@
+<form hx-post="/generate_schedule" hx-target="#schedule-container" hx-swap="innerHTML">
+<button>Generate Schedule ({{lanes}} lanes)</button>
+</form>
+<table>
+<tr><th>Timeslot</th><th>Lane</th><th>Match</th><th>Score</th></tr>
+{% for m in schedule %}
+<tr>
+<td>{{m.timeslot}}</td>
+<td>{{m.lane}}</td>
+<td>{{standings[m.a].name}} vs {{standings[m.b].name}}</td>
+<td>{{m.scoreA}} - {{m.scoreB}}</td>
+</tr>
+{% endfor %}
+</table>

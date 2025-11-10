@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Tournament Setup</h2>
+{% if cfg %}
+<p>Current: {{ cfg.groups }} groups, {{ cfg.lanes }} lanes</p>
+{% endif %}
+<form method="post">
+  <label>Groups: <input type="number" name="groups" min="1" value="{{ cfg.groups or 1 }}" required /></label><br/>
+  <label>Lanes: <input type="number" name="lanes" min="1" value="{{ cfg.lanes or 1 }}" required /></label><br/>
+  <button>Save & Create Groups</button>
+</form>
+{% endblock %}

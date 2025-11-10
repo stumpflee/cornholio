@@ -1,0 +1,9 @@
+<form hx-post="/set_mode" hx-target="#mode-container" hx-swap="innerHTML">
+<label>Mode:</label>
+<label><input type="radio" name="new_mode" value="1v1" {% if mode=='1v1' %}checked{% endif %}>1v1</label>
+<label><input type="radio" name="new_mode" value="2v2" {% if mode=='2v2' %}checked{% endif %}>2v2</label>
+<br>
+<label>Lanes:</label>
+<input type="number" name="lanes_input" value="{{lanes}}" min="1">
+<button>Update</button>
+</form>

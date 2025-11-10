@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-2">All Scheduled Games</h2>
+
+<p class="mb-4">
+    This page shows all games in the tournament, including group stage and KO phase.
+</p>
+
+<table class="table-auto w-full text-left">
+    <tr>
+        <th>Stage</th>
+        <th>Group</th>
+        <th>Lane</th>
+        <th>Team 1</th>
+        <th>Team 2</th>
+        <th>Score 1</th>
+        <th>Score 2</th>
+    </tr>
+
+    {% for game in games %}
+    <tr>
+        <td>{{ game.stage|capitalize }}</td>
+        <td>{% if game.group %}{{ game.group }}{% else %}-{% endif %}</td>
+        <td>{{ game.lane }}</td>
+        <td>{{ game.team1|join(', ') }}</td>
+        <td>{{ game.team2|join(', ') }}</td>
+        <td>{{ game.score1 }}</td>
+        <td>{{ game.score2 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

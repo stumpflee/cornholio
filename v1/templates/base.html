@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cornhole Tournament</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body>
+  <header>
+    <h1>Cornhole Tournament</h1>
+    <nav>
+      <a href="/">Dashboard</a> |
+      <a href="/players">Players</a> |
+      <a href="/setup">Setup</a> |
+      <a href="/schedule">Schedule</a> |
+      <a href="/scoreboard">Scoreboard</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

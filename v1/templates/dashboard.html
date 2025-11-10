@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+{% if cfg %}
+<p><strong>{{ cfg.groups }} groups</strong> • <strong>{{ cfg.lanes }} lanes</strong></p>
+<p>Pending games: <strong>{{ pending }}</strong> • Completed: <strong>{{ completed }}</strong></p>
+{% else %}
+<p>No tournament created yet. <a href="/setup">Set up now</a></p>
+{% endif %}
+{% endblock %}

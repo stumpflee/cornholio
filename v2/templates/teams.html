@@ -1,0 +1,9 @@
+<form hx-post="/create_teams" hx-target="#teams-container" hx-swap="innerHTML">
+<button name="randomize" value="True">Create Random Teams</button>
+<button name="randomize" value="False">Create Fixed Teams</button>
+</form>
+<ul>
+{% for t in teams %}
+<li>{{t.name}}</li>
+{% endfor %}
+</ul>

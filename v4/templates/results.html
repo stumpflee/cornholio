@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Tournament Results: {{ tournament.name }}</h1>
+
+<!-- Group Stage Standings -->
+{% if group_standings %}
+    {% for group_name, teams in group_standings.items() %}
+        <div class="mb-6 bg-gray-800 p-4 rounded shadow-md">
+            <h2 class="text-2xl font-semibold mb-3">{{ group_name }}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {% for team, points in teams.items() %}
+                    <div class="flex justify-between items-center p-2 bg-gray-700 rounded">
+                        <span class="text-white font-semibold">{{ team }}</span>
+                        <span class="text-white">{{ points }} pts</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="text-white">No standings available yet.</p>
+{% endif %}
+
+<!-- All Games -->
+<h2 class="text-2xl font-semibold mb-3">Games</h2>
+<div class="space-y-2">
+    {% for game in games %}
+        <div class="flex flex-col md:flex-row md:justify-between items-center p-3 bg-gray-700 rounded">
+            <div class="flex space-x-2 items-center">
+                {% if game.team1 and game.team1.image %}
+                    <img src="{{ game.team1.image }}" alt="img" class="w-10 h-10 rounded-full object-cover">
+                {% endif %}
+                <span class="text-white font-semibold">{{ game.team1.name if game.team1 else "TBD" }}</span>
+                <span class="text-white font-bold">vs</span>
+                {% if game.team2 and game.team2.image %}
+                    <img src="{{ game.team2.image }}" alt="img" class="w-10 h-10 rounded-full object-cover">
+                {% endif %}
+                <span class="text-white font-semibold">{{ game.team2.name if game.team2 else "TBD" }}</span>
+            </div>
+            <div class="mt-2 md:mt-0 flex space-x-4 items-center">
+                <span class="text-white">Score: {{ game.score1 }} - {{ game.score2 }}</span>
+                {% if game.finished %}
+                    <span class="text-green-400 font-bold">Finished</span>
+                {% else %}
+                    <span class="text-yellow-400 font-bold">In Progress</span>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <p class="text-white">No games played yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

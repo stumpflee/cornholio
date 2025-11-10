@@ -1,0 +1,16 @@
+<h2 class="text-xl font-bold mb-2">Standings</h2>
+{% for group, teams in get_standings().items() %}
+<h3 class="font-semibold">Group {{ group }}</h3>
+<table class="table-auto w-full text-left mb-2">
+    <tr>
+        <th>Team</th>
+        <th>Total Score</th>
+    </tr>
+    {% for team, score in teams %}
+    <tr>
+        <td>{{ team|join(', ') }}</td>
+        <td>{{ score }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endfor %}

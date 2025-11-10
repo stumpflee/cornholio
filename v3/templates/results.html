@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Tournament Results</h2>
+
+<h3 class="text-xl font-semibold mb-2">Group Stage Standings</h3>
+{% for group, teams in group_standings.items() %}
+<h4 class="font-semibold">Group {{ group }}</h4>
+<table class="table-auto w-full mb-4">
+    <tr>
+        <th>Team</th>
+        <th>Total Score</th>
+    </tr>
+    {% for team, score in teams %}
+    <tr>
+        <td>{{ team|join(', ') }}</td>
+        <td>{{ score }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endfor %}
+
+<h3 class="text-xl font-semibold mb-2">KO Phase Games</h3>
+<table class="table-auto w-full">
+    <tr>
+        <th>Lane</th>
+        <th>Team 1</th>
+        <th>Score 1</th>
+        <th>Team 2</th>
+        <th>Score 2</th>
+    </tr>
+    {% for game in ko_games %}
+    <tr>
+        <td>{{ game.lane }}</td>
+        <td>{{ game.team1|join(', ') }}</td>
+        <td>{{ game.score1 }}</td>
+        <td>{{ game.team2|join(', ') }}</td>
+        <td>{{ game.score2 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

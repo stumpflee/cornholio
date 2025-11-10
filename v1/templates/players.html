@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Players</h2>
+
+<form hx-post="/players/add" hx-target="#player-list" hx-swap="outerHTML">
+  <input type="text" name="name" placeholder="New player" required />
+  <button>Add</button>
+</form>
+
+<div id="player-list">
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Group</th><th>Assign</th></tr>
+    {% for a in assignments %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.name }}</td>
+      <td>{{ a.gname or "—" }}</td>
+      <td>
+        {% if not a.gname %}
+        <form hx-post="/players/assign" style="display:inline">
+          <input type="hidden" name="player_id" value="{{ a.id }}" />
+          <select name="group_id" required>
+            {% for g in groups %}
+            <option value="{{ g.id }}">{{ g.name }}</option>
+            {% endfor %}
+          </select>
+          <button>Assign</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

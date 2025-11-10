@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6 text-white">Live Games: {{ tournament.name }}</h1>
+
+<div id="live-games"
+     hx-get="{{ url_for('live_tournament', tournament_id=tournament.id) }}"
+     hx-trigger="load, every 5s"
+     hx-swap="innerHTML">
+    {% include "live_games_partial.html" %}
+</div>
+{% endblock %}

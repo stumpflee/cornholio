@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Welcome to the Cornhole Tournament Manager</h2>
+
+<p class="mb-4">Use the tabs above to manage players, teams, schedule games, and view live results.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="p-4 bg-gray-800 rounded shadow">
+        <h3 class="text-xl font-semibold mb-2">Players</h3>
+        <p>Manage all registered players.</p>
+        <a href="/players" class="mt-2 inline-block px-3 py-2 bg-blue-600 rounded hover:bg-blue-500">Go to Players</a>
+    </div>
+
+    <div class="p-4 bg-gray-800 rounded shadow">
+        <h3 class="text-xl font-semibold mb-2">Teams & Mode</h3>
+        <p>Create teams automatically or manually and select 1v1 or 2v2 mode.</p>
+        <a href="/teams" class="mt-2 inline-block px-3 py-2 bg-blue-600 rounded hover:bg-blue-500">Go to Teams</a>
+    </div>
+
+    <div class="p-4 bg-gray-800 rounded shadow">
+        <h3 class="text-xl font-semibold mb-2">Schedule</h3>
+        <p>Schedule games across available lanes and groups.</p>
+        <a href="/schedule" class="mt-2 inline-block px-3 py-2 bg-blue-600 rounded hover:bg-blue-500">Go to Schedule</a>
+    </div>
+
+    <div class="p-4 bg-gray-800 rounded shadow">
+        <h3 class="text-xl font-semibold mb-2">Live Games & Results</h3>
+        <p>View live games in real-time and check the current standings.</p>
+        <a href="/live" class="mt-2 inline-block px-3 py-2 bg-blue-600 rounded hover:bg-blue-500">Go to Live Games</a>
+        <a href="/results" class="mt-2 inline-block px-3 py-2 bg-blue-600 rounded hover:bg-blue-500">Go to Results</a>
+    </div>
+</div>
+
+{% endblock %}

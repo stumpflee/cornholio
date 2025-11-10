@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Live Scoreboard</h2>
+<div hx-get="/scoreboard" hx-trigger="every 10s" hx-swap="innerHTML">
+  {% for group, teams in standings.items() %}
+  <h3>{{ group }}</h3>
+  <table>
+    <tr><th>Team</th><th>W</th><th>L</th><th>PF</th><th>PA</th></tr>
+    {% for t in teams %}
+    <tr>
+      <td>{{ t.name }}</td>
+      <td>{{ t.wins }}</td>
+      <td>{{ t.losses }}</td>
+      <td>{{ t.pf }}</td>
+      <td>{{ t.pa }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+  {% if not standings %}
+  <p>No games completed yet.</p>
+  {% endif %}
+</div>
+
+<p>
+  <a href="/export/games">Export Games CSV</a> |
+  <a href="/export/standings">Export Standings CSV</a>
+</p>
+{% endblock %}

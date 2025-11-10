@@ -1,0 +1,14 @@
+<form hx-post="/add_player" hx-target="#players-container" hx-swap="innerHTML">
+<input type="text" name="name" placeholder="Player name" required>
+<button>Add Player</button>
+</form>
+<ul>
+{% for p in players %}
+<li>{{p.name}}
+<form hx-post="/remove_player" hx-target="#players-container" hx-swap="innerHTML" style="display:inline">
+<input type="hidden" name="id" value="{{p.id}}">
+<button>Remove</button>
+</form>
+</li>
+{% endfor %}
+</ul>

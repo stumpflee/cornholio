@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Matches</title>
+    <script>
+        async function addPoint(mid, team) {
+            const res = await fetch("/match/" + mid + "/score", {
+                method: "POST",
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: "team=" + team + "&points=1"
+            });
+            if(res.ok) location.reload();
+        }
+    </script>
+</head>
+<body>
+    <h1>Live Matches</h1>
+    <a href="/">⬅ Back to Start</a>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Match ID</th>
+            <th>Team 1</th>
+            <th>Team 2</th>
+            <th>Score</th>
+            <th>Actions</th>
+            <th>Status</th>
+        </tr>
+        {% for m in matches %}
+        <tr>
+            <td>{{ m[0] }}</td>
+            <td>{{ m[1] }}{% if m[2] %} & {{ m[2] }}{% endif %}</td>
+            <td>{{ m[3] }}{% if m[4] %} & {{ m[4] }}{% endif %}</td>
+            <td>{{ m[5] }} - {{ m[6] }}</td>
+            <td>
+                {% if not m[7] %}
+                    <button onclick="addPoint({{ m[0] }},1)">+1 Team 1</button>
+                    <button onclick="addPoint({{ m[0] }},2)">+1 Team 2</button>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                {% if m[7] %}✅ Finished{% else %}⏱ Ongoing{% endif %}
+                {% if m[8] %}(KO {{ m[9] }}){% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

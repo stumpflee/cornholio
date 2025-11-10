@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Setup Tournament: {{ tournament.name }}</h1>
+
+<p class="mb-4">Mode: {{ tournament.mode }} | Groups: {{ tournament.groups }} | Lanes: {{ tournament.lanes }}</p>
+
+<h2 class="text-xl font-semibold mb-2">Teams</h2>
+<ul class="mb-4">
+    {% for team in tournament.teams %}
+        <li>{{ team.name }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('live_tournament', tournament_id=tournament.id) }}" class="bg-green-600 px-4 py-2 rounded hover:bg-green-500">Go to Live Games</a>
+<a href="{{ url_for('tournament_schedule', tournament_id=tournament.id) }}" class="bg-gray-600 px-4 py-2 rounded hover:bg-gray-500 ml-2">View Schedule</a>
+{% endblock %}

@@ -1,0 +1,45 @@
+<table class="table-auto w-full text-left border-collapse border border-gray-600">
+    <thead>
+        <tr class="bg-gray-700 text-white">
+            <th class="px-2 py-1">Lane</th>
+            <th class="px-2 py-1">Team 1</th>
+            <th class="px-2 py-1">Score 1</th>
+            <th class="px-2 py-1">Team 2</th>
+            <th class="px-2 py-1">Score 2</th>
+            <th class="px-2 py-1">Status</th>
+            <th class="px-2 py-1">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for game in games %}
+        <tr class="border border-gray-600 {% if not game.active and (game.score1>=21 or game.score2>=21) %}bg-green-100{% endif %}">
+            <td class="px-2 py-1">{{ game.lane }}</td>
+            <td class="px-2 py-1">{{ game.team1|join(', ') }}</td>
+            <td class="px-2 py-1">
+                {% if game.active %}
+                <form method="post" hx-post="/update_score/{{ loop.index0 }}" hx-target="#live-games" hx-swap="outerHTML" class="inline-flex space-x-1">
+                    <input type="number" name="score1" value="{{ game.score1 }}" class="w-16 p-1 text-black">
+            {% else %}
+                {{ game.score1 }}
+            {% endif %}
+            </td>
+            <td class="px-2 py-1">{{ game.team2|join(', ') }}</td>
+            <td class="px-2 py-1">
+            {% if game.active %}
+                    <input type="number" name="score2" value="{{ game.score2 }}" class="w-16 p-1 text-black">
+                    <button type="submit" class="p-2 bg-blue-600 rounded text-black">Update</button>
+                </form>
+            {% else %}
+                {{ game.score2 }}
+            {% endif %}
+            </td>
+            <td class="px-2 py-1">{{ "Playing" if game.active else "Finished" }}</td>
+            <td class="px-2 py-1">
+                <form method="post" hx-post="/toggle_game/{{ loop.index0 }}" hx-target="#live-games" hx-swap="outerHTML">
+                    <button class="p-2 bg-green-600 rounded text-black">{% if game.active %}Pause{% else %}Start{% endif %}</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

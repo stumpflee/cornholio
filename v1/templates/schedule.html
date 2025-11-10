@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Schedule</h2>
+<form hx-post="/schedule/generate" hx-target="#schedule-table" hx-swap="outerHTML">
+  <button>Regenerate Schedule</button>
+</form>
+
+<div id="schedule-table">
+  <table>
+    <tr><th>ID</th><th>Group</th><th>Lane</th><th>Team 1</th><th>Team 2</th><th>Score</th><th>Action</th></tr>
+    {% for g in games %}
+    <tr>
+      <td>{{ g.id }}</td>
+      <td>{{ g.gname }}</td>
+      <td>{{ g.lane }}</td>
+      <td>{{ g.t1p1 }}{% if g.t1p2 %} & {{ g.t1p2 }}{% endif %}</td>
+      <td>{{ g.t2p1 }}{% if g.t2p2 %} & {{ g.t2p2 }}{% endif %}</td>
+      <td>{{ g.score_team1 or "-" }} – {{ g.score_team2 or "-" }}</td>
+      <td>
+        {% if not g.score_team1 %}
+        <a href="/record/{{ g.id }}">Record</a>
+        {% else %}
+        Done
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

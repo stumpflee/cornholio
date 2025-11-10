@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tournament Manager</title>
+</head>
+<body>
+    <h1>🎯 Tournament Manager</h1>
+
+    <h2>Create New Tournament</h2>
+    <form action="{{ url_for('new_tournament') }}" method="POST">
+        <input type="text" name="name" placeholder="Tournament Name">
+        <button type="submit">Create Tournament</button>
+    </form>
+
+    <h2>Existing Tournaments</h2>
+    <ul>
+        {% for t in tournaments %}
+            <li>
+                <a href="{{ url_for('tournament_dashboard', tid=t[0]) }}">{{ t[1] }}</a>
+            </li>
+        {% else %}
+            <li>No tournaments yet</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

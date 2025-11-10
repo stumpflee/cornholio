@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Schedule: {{ tournament.name }}</h1>
+
+<table class="min-w-full bg-gray-800 rounded">
+    <thead>
+        <tr class="border-b border-gray-700 text-left">
+            <th class="px-4 py-2">Stage</th>
+            <th class="px-4 py-2">Group</th>
+            <th class="px-4 py-2">Lane</th>
+            <th class="px-4 py-2">Team 1</th>
+            <th class="px-4 py-2">Team 2</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for game in games %}
+        <tr class="border-b border-gray-700">
+            <td class="px-4 py-2">{{ game.stage }}</td>
+            <td class="px-4 py-2">{{ game.group }}</td>
+            <td class="px-4 py-2">{{ game.lane }}</td>
+            <td class="px-4 py-2">{{ game.team1.name }}</td>
+            <td class="px-4 py-2">{{ game.team2.name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

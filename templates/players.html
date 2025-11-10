@@ -1,0 +1,15 @@
+<div class="pt-20 max-w-md mx-auto">
+  <h2 class="text-2xl font-bold mb-4">Players</h2>
+  <form hx-post="/tournament/{{ tid }}/players" hx-target="#players-list" hx-swap="innerHTML" class="flex gap-2 mb-4">
+    <input name="name" placeholder="Add player" required class="flex-1 p-2 border rounded"/>
+    <button type="submit" class="bg-green-600 text-white px-3 rounded">+</button>
+  </form>
+  <div id="players-list" class="space-y-1">
+    {% for p in players %}
+      <div class="flex justify-between p-2 border rounded">
+        {{ p.name }}
+        <button hx-delete="/player/{{ p.id }}" hx-target="closest div" hx-swap="outerHTML" class="text-red-600">×</button>
+      </div>
+    {% endfor %}
+  </div>
+</div>

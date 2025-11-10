@@ -1,0 +1,27 @@
+<form hx-post="/create_groups" hx-target="#groups-container" hx-swap="innerHTML">
+<button>Create Groups</button>
+</form>
+{% for g in groups %}
+<h3>{{g.id}}</h3>
+<ul>
+{% for m in g.members %}
+<li>{{m.name or m.players|map(attribute='name')|join(' & ')}}</li>
+{% endfor %}
+</ul>
+<details>
+<summary>Matches</summary>
+<ul>
+{% for match in g.matches %}
+<li>
+{{standings[match.a].name}} vs {{standings[match.b].name}} - {{match.scoreA}} - {{match.scoreB}}
+<form hx-post="/update_match" hx-target="#groups-container" hx-swap="innerHTML" style="display:inline">
+<input type="hidden" name="match_id" value="{{match.id}}">
+<input type="number" name="scoreA" placeholder="A" required>
+<input type="number" name="scoreB" placeholder="B" required>
+<button>Update</button>
+</form>
+</li>
+{% endfor %}
+</ul>
+</details>
+{% endfor %}

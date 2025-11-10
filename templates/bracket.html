@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="pt-20 px-4">
+  <h2 class="text-2xl font-bold mb-6">{{ tournament_name }} ({{ bracket_mode }})</h2>
+  <div class="flex flex-wrap gap-6">
+    {% for r in range(1, max_round+1) %}
+      <div class="flex flex-col gap-4">
+        <h3 class="font-semibold mb-2 text-center">Round {{ r }}</h3>
+        {% for br in ["winner","loser"] %}
+          {% if (r, br) in rounds %}
+            {% for m in rounds[(r, br)] %}
+              {% set t1 = m[1]|string + ( " & " + m[2]|string if m[2] else "" ) %}
+              {% set t2 = m[3]|string + ( " & " + m[4]|string if m[4] else "" ) %}
+              {% set winner = "" %}
+              {% if m[9] %}
+                {% if m[5] > m[6] %}{% set winner = t1 %}{% elif m[6] > m[5] %}{% set winner = t2 %}{% endif %}
+              {% endif %}
+              <div class="border rounded-lg p-3 bg-gray-100">
+                <div class="flex justify-between"><span>{{ t1 }}</span><span>{{ m[5] }}</span></div>
+                <div class="flex justify-between"><span>{{ t2 }}</span><span>{{ m[6] }}</span></div>
+                <div class="mt-1 text-right text-green-600 font-bold">{{ winner }}</div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

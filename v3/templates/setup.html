@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Tournament Setup</h2>
+
+<form method="post" class="space-y-4">
+    <div>
+        <label class="block mb-1">Number of Lanes:</label>
+        <input type="number" name="lanes" value="{{ lanes }}" class="p-2 rounded w-24 text-black">
+    </div>
+
+    <div>
+        <label class="block mb-1">Number of Groups:</label>
+        <input type="number" name="groups" value="{{ groups_count }}" class="p-2 rounded w-24 text-black">
+    </div>
+
+    <div>
+        <label class="block mb-1">Tournament Mode:</label>
+        <select name="mode" class="p-2 rounded text-black">
+            <option value="1v1" {% if mode == "1v1" %}selected{% endif %}>1v1</option>
+            <option value="2v2" {% if mode == "2v2" %}selected{% endif %}>2v2</option>
+        </select>
+    </div>
+
+    <div>
+        <label class="block mb-1">Team Assignment:</label>
+        <select name="team_type" class="p-2 rounded text-black">
+            <option value="random" {% if team_type == "random" %}selected{% endif %}>Random Teams</option>
+            <option value="fixed" {% if team_type == "fixed" %}selected{% endif %}>Fixed Teams</option>
+        </select>
+    </div>
+
+    <button type="submit" class="p-2 bg-blue-600 rounded text-black hover:bg-blue-500">Save Setup</button>
+</form>
+{% endblock %}

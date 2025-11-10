@@ -1,0 +1,41 @@
+<table class="min-w-full bg-gray-900 rounded shadow-lg mb-6">
+    <thead>
+        <tr class="border-b border-gray-700 text-left text-white text-lg">
+            <th class="px-6 py-4">Lane</th>
+            <th class="px-6 py-4">Team 1</th>
+            <th class="px-6 py-4">Score</th>
+            <th class="px-6 py-4">Team 2</th>
+            <th class="px-6 py-4">Score</th>
+            <th class="px-6 py-4">Update</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for game in games %}
+        <tr class="border-b border-gray-700 {% if game.finished %}bg-gray-800{% endif %}">
+            <td class="px-6 py-4 text-white font-semibold text-lg">{{ game.lane }}</td>
+            <td class="px-6 py-4 text-white text-lg">{{ game.team1.name }}</td>
+            <td class="px-6 py-4">
+                <input type="number" value="{{ game.score1 }}" 
+                       class="px-3 py-2 rounded-lg bg-gray-700 text-white w-20 text-center text-xl"
+                       form="form-{{ game.id }}" min="0" max="21">
+            </td>
+            <td class="px-6 py-4 text-white text-lg">{{ game.team2.name }}</td>
+            <td class="px-6 py-4">
+                <input type="number" value="{{ game.score2 }}" 
+                       class="px-3 py-2 rounded-lg bg-gray-700 text-white w-20 text-center text-xl"
+                       form="form-{{ game.id }}" min="0" max="21">
+            </td>
+            <td class="px-6 py-4">
+                <form id="form-{{ game.id }}" hx-post="{{ url_for('update_score', tournament_id=tournament.id, game_id=game.id) }}" 
+                      hx-target="#live-games" hx-swap="innerHTML">
+                    <button type="submit" 
+                            class="bg-blue-600 px-6 py-3 rounded-lg text-white font-bold text-lg hover:bg-blue-500 active:bg-blue-700"
+                            {% if game.finished %}disabled{% endif %}>
+                        Update
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Record Score</h2>
+<p><strong>{{ team1 }}</strong> vs <strong>{{ team2 }}</strong></p>
+<form method="post">
+  <label>{{ team1 }}: <input type="number" name="score1" min="0" max="21" required /></label><br/>
+  <label>{{ team2 }}: <input type="number" name="score2" min="0" max="21" required /></label><br/>
+  <button>Save Score</button>
+</form>
+{% endblock %}
